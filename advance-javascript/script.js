@@ -157,19 +157,35 @@ getMango()
         console.log(error)
     })
 
-fetch("https://jsonplaceholder.typicode.com/posts")
-    .then((response) => {
-        return response.json()
-    })
-    .then((response) => {
-        if (response) {
-            for (let i = 0; i < response.length; i++) {
-                console.log(response[i].title)
-                console.log("==========")
-            }
-        }
-    })
-    .catch((error) => {
+
+async function getJuice() {
+    try {
+        const mango = await getMango();
+        const blenderedMango = await mangoBlender(mango)
+        const mixedMango = await mixMilk(blenderedMango)
+        const withMineral = await withMineralWater(mixedMango)
+        const packaged = await doPackating(withMineral)
+    } catch (error) {
         console.log(error)
-    });
+    }
+}
+
+getJuice()
+
+// fetch("https://jsonplaceholder.typicode.com/posts")
+//     .then((response) => {
+//         return response.json()
+//     })
+//     .then((response) => {
+//         if (response) {
+//             for (let i = 0; i < response.length; i++) {
+//                 console.log(response[i].title)
+//                 console.log("==========")
+//             }
+//         }
+//     })
+//     .catch((error) => {
+//         console.log(error)
+//     });
+//
 

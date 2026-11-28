@@ -1,16 +1,23 @@
-function getLatestPost() {
+async function getLatestPost() {
+    const loader = document.querySelector(".loader");
+    loader.classList.add("show")
+    // const p = await apiRequest.getProducts();
+    // console.log(p)
     apiRequest.getProducts()
         .then((response) => {
+            loader.classList.remove("show")
             const tbody = document.getElementById("product-body");
             tbody.innerHTML = ""
-            for (let p of response) {
+            for (let [index, product] of response.entries()) {
                 let tr = `<tr>
-                            <td>${p.id}</td>
-                            <td>${p.userId}</td>
-                            <td>${p.title}</td>
+                            <td>${index + 1}</td>
+                            <td><img style="display: block" width="30" src="${product.image}" alt="product image"/></td>
+                            <td>${product.title}</td>
+                            <td>${product.category}</td>
+                            <td>$${product.price.toFixed(2)}</td>
                             <td>
                                 <button>Edit</button>
-                                <button onclick="deletePost(${p.id})">Delete</button>
+                                <button onclick="deletePost(${product.id})">Delete</button>
                             </td>
                         </tr>`
                 tbody.innerHTML += tr
@@ -27,12 +34,15 @@ function deletePost(postId) {
 }
 
 function addNewPost() {
-    const data = {
-        title: 'This my first post',
-        body: 'This is my first post body',
-        userId: 1,
+    const product = {
+        id: 0,
+        title: "First Product",
+        description: "This is the testing product",
+        price: 30,
+        category: "jewelery",
+        image: "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png"
     }
-    apiRequest.savePost(data).then(response => {
+    apiRequest.savePost(product).then(response => {
         getLatestPost()
     })
 }
@@ -42,3 +52,11 @@ window.addEventListener('DOMContentLoaded', () => {
     getLatestPost();
     addBtn.addEventListener('click', addNewPost)
 })
+
+
+// const arr = [1, 2, 4, 5, 6];
+// const entries = arr.entries()
+// for (let [index, value] of entries) {
+//     console.log(index)
+//     console.log(value)
+// }
