@@ -30,8 +30,14 @@ function ApiRequest() {
         })
     }
 
-    return {getProducts, deletePostById, savePost}
+    function getUsers() {
+        return fetch('http://localhost:9090/users', {method: 'GET'}).then(response => response.json()).catch(error => console.log(error))
+    }
+
+    return {getProducts, deletePostById, savePost, getUsers}
 }
 
 
 const apiRequest = ApiRequest();
+apiRequest.getUsers()
+    .then(response => console.log(response))
