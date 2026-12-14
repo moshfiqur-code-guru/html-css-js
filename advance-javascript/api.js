@@ -5,7 +5,7 @@ const API_END_POINTS = {
 
 function ApiRequest() {
     function getProducts() {
-        return fetch(API_END_POINTS.URL, {method: 'GET'})
+        return fetch(API_END_POINTS.URL, { method: 'GET' })
             .then((response) => {
                 return response.json()
             })
@@ -15,7 +15,7 @@ function ApiRequest() {
     }
 
     function deletePostById(postID) {
-        return fetch(`${API_END_POINTS.URL}/${postID}`, {method: 'DELETE'})
+        return fetch(`${API_END_POINTS.URL}/${postID}`, { method: 'DELETE' })
             .then(response => response.json())
             .catch(error => console.log(error))
     }
@@ -29,15 +29,18 @@ function ApiRequest() {
             },
         })
     }
-
-    function getUsers() {
-        return fetch('http://localhost:9090/users', {method: 'GET'}).then(response => response.json()).catch(error => console.log(error))
+    function createUser(data) {
+        return fetch(`http://localhost:9090/users`, {
+            method: 'POST',
+            body: JSON.stringify(data),
+            headers: {
+                'Content-type': 'application/json; charset=UTF-8',
+            },
+        })
     }
 
-    return {getProducts, deletePostById, savePost, getUsers}
+    return { getProducts, deletePostById, savePost, createUser }
 }
 
 
 const apiRequest = ApiRequest();
-apiRequest.getUsers()
-    .then(response => console.log(response))

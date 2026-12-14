@@ -47,10 +47,24 @@ function addNewPost() {
     })
 }
 
+function saveUser() {
+    const user = {
+        firstname: "Rubel",
+        lastname: "Ali",
+        email: "rubel@gmail.com",
+        gender: "Male"
+    }
+    apiRequest.createUser(user)
+        .then(response => console.log(response))
+        .catch((error) => console.log(error));
+}
+
 window.addEventListener('DOMContentLoaded', () => {
     const addBtn = document.getElementById("add-new")
+    const addNewUserBtn = document.getElementById("add-new-user");
     getLatestPost();
     addBtn.addEventListener('click', addNewPost)
+    addNewUserBtn.addEventListener('click', saveUser)
 })
 
 

@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
     <style>
@@ -42,29 +43,32 @@
         }
     </style>
 </head>
+
 <body>
-<div class="products" style="text-align: center">
-    <button id="add-new">ADD NEW</button>
-    <div class="loader">
-        <img src="loader.gif" alt="loader"/>
+    <div class="products" style="text-align: center">
+        <button id="add-new">ADD NEW</button>
+        <button id="add-new-user">ADD NEW USER</button>
+        <div class="loader">
+            <img src="loader.gif" alt="loader" />
+        </div>
+        <table border="1" width="1300" align="center">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Image</th>
+                    <th>title</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="product-body">
+            </tbody>
+        </table>
     </div>
-    <table border="1" width="1300" align="center">
-        <thead>
-        <tr>
-            <th>Serial</th>
-            <th>Image</th>
-            <th>title</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Action</th>
-        </tr>
-        </thead>
-        <tbody id="product-body">
-        </tbody>
-    </table>
-</div>
-<script src="script.js"></script>
-<script src="api.js"></script>
-<script src="script-product.js"></script>
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="script-product.js"></script>
 </body>
+
 </html>
